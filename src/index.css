@@ -4,16 +4,8 @@
   padding: 0;
   box-sizing: border-box;
 }
-/* .box{
-  width: 100px;
-  height: 100px;
-  background-color: red;
-} */
-
-
-/* styling */
-*, *::before, *::after {
-  box-sizing: border-box; /* Includes padding/borders in width/height calculations */
+/* *, *::before, *::after {
+  box-sizing: border-box; 
   margin: 0;
   padding: 0;
 }
@@ -23,13 +15,12 @@
     height: auto;
 }
 
-
 .mixlr-link {
     font-family: "Inter var", sans-serif;
     font-size: 16px !important;
     font-weight: 500 !important;
     color: #1a1a1a !important;
-    /* Premium off-black color */
+    
     padding-left: 15px !important;
     padding-right: 15px !important;
     transition: color 0.2s ease;
@@ -39,26 +30,25 @@
     color: #ff2a3a !important;
 }
 
-/* Premium Red Action Pill Button */
+
 .mixlr-btn {
     background-color: #ff2a3a !important;
-    /* Crimson Red Hex */
+    
     color: #ffffff !important;
     font-family: "Inter var", sans-serif;
     font-weight: 600;
     font-size: 15px;
     padding: 10px 24px !important;
     border-radius: 50px !important;
-    /* Creates perfect pill architecture */
+    
     border: none !important;
     box-shadow: 0 4px 15px rgba(255, 42, 58, 0.2);
-    /* Soft ambient aura */
+    
     transition: transform 0.2s ease, background-color 0.2s ease !important;
 }
 
 .mixlr-btn:hover {
     background-color: #e01b2a !important;
-    /* Slightly darker shade on cursor hover */
     transform: translateY(-1px);
 }
 
@@ -128,7 +118,6 @@ p {
     position: relative;
     transition: transform 0.2s ease, margin 0.3s ease;
 }
-
 
 .view1 {
     color: red;
@@ -258,7 +247,6 @@ p {
     width: 490px;
 }
 
-
 .bcj{
     border: 0px solid yellow;
     width: 100%;
@@ -286,7 +274,6 @@ p {
 }
 
 
-
 .more{
     border: 0px solid rgba(255, 42, 58, 0.2) !important;
     width: 80% !important;
@@ -299,7 +286,6 @@ p {
     height: 10dvh;
     margin: 0px auto;
 }
-
 
 .mor1  p{
     font-family: "Poppins", sans-serif;
@@ -349,7 +335,6 @@ p {
     margin: 0px auto 25px;
 }
 
-
 .mor2 p{
     font-family: "Poppins", sans-serif;
     font-size: 45px;
@@ -383,7 +368,6 @@ p {
     position: relative;
     transition: transform 0.2s ease, margin 0.3s ease;
 }
-
 
 .view3 {
     color: red;
@@ -453,12 +437,11 @@ p {
     color: red;
 }
 
-
-
+ */
 
 @media screen and (max-width: 768px) {
   .button-container {
-    gap: 0; /* Clear the separation gap */
+    gap: 0; 
   }
   .body{
     display: flex;
@@ -508,7 +491,6 @@ p {
     text-align: center;
 }
 
-
 .bc2{
    width: 290px;
     height: 290px;
@@ -537,7 +519,6 @@ p {
     top: 220px;
 }
 
-
 .bc3{
     width: 290px;
     height: 290px;
@@ -548,7 +529,6 @@ p {
     position: absolute;
     bottom: -740px;
 }
-
 
 /* here */
 .bcs{
@@ -587,7 +567,7 @@ p {
     flex-direction: column;
     margin: 0 auto !important;
     position: relative;
-     /* display: none; */
+    
 }
 
 .bc6{
@@ -600,7 +580,7 @@ p {
     position: absolute;
     right:  -150px;
     bottom: -1750px;
-    /* display: none; */
+    
 }
 .bc7{
     width: 280px;
@@ -610,7 +590,6 @@ p {
     
 }
 
-
 .bcj{
     width: fit-content;
     height: fit-content;
@@ -618,14 +597,13 @@ p {
     flex-direction: column;
     margin: 0 auto !important;
     position: relative;
-     /* display: none; */
+
 }
 .bc8{
     width: 280px;
     height: fit-content;
     position: absolute;
     bottom:-1970px;
-
 
 }
 
@@ -642,18 +620,16 @@ p {
 
 }
 
-
    .more {
     width: 100% !important;
     padding: 0 20px;
-    /* FIX: Large margin clears your deepest absolute offset (-2250px) without touching it */
-    margin: 2450px auto 0 !important; 
+       margin: 2450px auto 0 !important; 
   }
 
   .mor1, .mor2 {
     width: 100% !important;
     max-width: 100%;
-    height: auto !important; /* Removes desktop dvh blocks */
+    height: auto !important; 
     margin: 0 auto;
     text-align: center;
   }
@@ -665,7 +641,7 @@ p {
 
   .moreGrid {
     width: 100% !important;
-    grid-template-columns: 1fr !important; /* Forces 2 desktop columns into 1 clean mobile row layout */
+    grid-template-columns: 1fr !important; 
     grid-template-rows: auto !important;     
     row-gap: 40px;
     column-gap: 0;
@@ -675,7 +651,7 @@ p {
   .gr {
     width: 100% !important;
     max-width: 100%;
-    height: auto !important; /* Prevents text overflow */
+    height: auto !important; 
     padding: 10px 0;
   }
 
@@ -694,7 +670,7 @@ p {
 
   .viewParent2 {
     width: 100% !important;
-    flex-direction: column; /* Stacks links vertically */
+    flex-direction: column; 
     align-items: center;
     gap: 12px;
     margin: 20px auto;
@@ -726,13 +702,12 @@ p {
   }
 
   .pricing ul {
-    flex-wrap: wrap; /* Wraps footer page links to prevent viewport breaks */
+    flex-wrap: wrap; 
     justify-content: center;
     gap: 15px 12px;  
     padding: 0 10px;
   }
 }
-
 
 @media (max-width: 991px) {
     .navbar-nav {
@@ -746,7 +721,7 @@ p {
 
     .mixlr-btn {
         width: 100%;
-        /* Spans full button width inside phone drop panels */
+
         justify-content: center;
     }
 }

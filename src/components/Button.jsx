@@ -1,12 +1,12 @@
 
 
-const Button = () => {
+const Button = (props) => {
     let myName= "sade"
     const shoutMe=(namee)=>{
         alert(`I was clicked, ${namee}`)
     }
   return (
-    <button className="btn btn-dark" onClick={()=>shoutMe("today")}> Click me to alert {myName}</button>
+    <button className={`btn ${props.color}`} onClick={props.func}>{props.title}</button>
   )
 }
 

@@ -1,51 +1,65 @@
-
+import { useState } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import { Link, NavLink, useNavigate } from "react-router-dom"
+import { logoutUser } from "../redux/appSlice"
 
 const Navbar = () => {
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const [open, setopen] = useState(false)
+  const currentUser = useSelector(state => state.users.find(u => u.id === state.currentUserId))
+
+  const close = () => setopen(false)
+  const logout = () => {
+    dispatch(logoutUser())
+    close()
+    navigate("/login")
+  }
+
   return (
-    <div>
-         <header>
-        <nav class="navbar navbar-expand-lg bg-white py-3 fixed-top">
+    <nav className="um-nav">
+      <div className="um-nav-inner">
+        <Link to="/" className="um-brand" onClick={close}>
+          <span className="um-brand-mark" aria-hidden="true"></span>
+          UserHub
+        </Link>
 
-            <div class="container-fluid px-md-5">
+        <button
+          className="um-nav-toggle"
+          type="button"
+          aria-label="Toggle navigation"
+          aria-expanded={open}
+          onClick={() => setopen(!open)}
+        >
+          <span></span><span></span>
+        </button>
 
+        <div className={`um-nav-menu ${open ? "open" : ""}`}>
+          <ul className="um-nav-links">
+            <li><NavLink to="/" end onClick={close}>Home</NavLink></li>
+            {currentUser && <li><NavLink to="/users" onClick={close}>Users</NavLink></li>}
+            <li><NavLink to="/sp-contact" onClick={close}>Contact</NavLink></li>
+          </ul>
 
-                <a class="navbar-brand" href="#">
-                   <img src="https://www.iconpacks.net/icons/3/free-mixlr-logo-icon-9338.png" style={{ width: '40px' }} alt="" />
-                </a>
-
-                {/* <!-- Mobile Component: Hamburger Button Toggle --> */}
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mixlrNavbar"
-                    aria-controls="mixlrNavbar" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-
-                <div class="collapse navbar-collapse" id="mixlrNavbar">
-
-
-                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
-                        <li class="nav-item"><a class="nav-link mixlr-link" href="#">Solutions</a></li>
-                        <li class="nav-item"><a class="nav-link mixlr-link" href="#">Use cases</a></li>
-                        <li class="nav-item"><a class="nav-link mixlr-link" href="#">Customers</a></li>
-                        <li class="nav-item"><a class="nav-link mixlr-link" href="#">Listen</a></li>
-                        <li class="nav-item"><a class="nav-link mixlr-link" href="#">Pricing</a></li>
-                        <li class="nav-item"><a class="nav-link mixlr-link me-lg-4" href="#">Login</a></li>
-                    </ul>
-
-
-                    <div class="d-flex align-items-center justify-content-center">
-                        <a href="#" class="btn mixlr-btn d-flex align-items-center gap-2">
-                            <i class="fa-solid fa-circle-plus plus-icon"></i>
-                            <span>Get started free</span>
-                        </a>
-                    </div>
-
-                </div>
-
-            </div>
-        </nav>
-    </header>
-    </div>
+          <div className="um-nav-actions">
+            {currentUser ? (
+              <>
+                <span className="um-nav-user">
+                  <span className="um-avatar um-avatar-sm">{(currentUser.firstname[0] + currentUser.lastname[0]).toUpperCase()}</span>
+                  {currentUser.firstname}
+                </span>
+                <button className="um-btn um-btn-light um-btn-sm" onClick={logout}>Log out</button>
+              </>
+            ) : (
+              <>
+                <NavLink to="/login" className="um-nav-plain" onClick={close}>Log in</NavLink>
+                <Link to="/register" className="um-btn um-btn-dark um-btn-sm" onClick={close}>Sign up</Link>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </nav>
   )
 }
 
